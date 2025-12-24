@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Step-Up & Delay Calculator: Plan Your Financial Freedom</title>
+    <meta name="description" content="Calculate your future wealth with our SIP Step-Up tool. Understand the 'Cost of Delay' and plan your 2025 financial goals with precise mathematical projections.">
+    <meta name="keywords" content="SIP, Step Up Calculator, Mutual Fund Planner India, Cost of Delay Investment, Financial Freedom Tool 2025">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Custom color scheme - Change these to modify the theme */
+        :root {
+            --primary-blue: #0066FF;
+            --dark-bg: #0A0E27;
+            --card-bg: #1A1F3A;
+            --accent-green: #00D9A3;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0AEC0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #A0AEC0;
+            font-size: 1.125rem;
+        }
+        
+        .mode-toggle {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .mode-toggle-inner {
+            display: inline-flex;
+            background: #2D3748;
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+        }
+        
+        .mode-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #A0AEC0;
+            transition: all 0.3s;
+        }
+        
+        .mode-btn:hover {
+            color: white;
+        }
+        
+        .mode-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+        
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+        
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            body {
+                padding: 2rem;
+            }
+            .header h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        .grid-2-quick {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .grid-3-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-3-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .btn-goal {
+            background: linear-gradient(to right, var(--accent-green), var(--primary-blue));
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 217, 163, 0.1));
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .result-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .result-item span:first-child {
+            color: #A0AEC0;
+        }
+        
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        
+        .result-value.yellow {
+            color: #F59E0B;
+        }
+        
+        .result-value.blue {
+            color: #60A5FA;
+            font-size: 1.5rem;
+        }
+        
+        .result-value.green {
+            color: var(--accent-green);
+        }
+        
+        .border-top {
+            border-top: 1px solid #4A5568;
+            padding-top: 0.75rem;
+        }
+        
+        .advantage-badge {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.875rem;
+            background: rgba(0, 217, 163, 0.2);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+        
+        .advantage-text {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        .stepup-card {
+            border: 2px solid var(--accent-green);
+        }
+        
+        .pro-tip {
+            background: linear-gradient(135deg, rgba(0, 217, 163, 0.15), rgba(0, 102, 255, 0.15));
+            border-left: 4px solid var(--accent-green);
+        }
+        
+        .pro-tip h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pro-tip p {
+            font-size: 0.875rem;
+            color: #CBD5E0;
+            line-height: 1.6;
+        }
+        
+        .pro-tip strong {
+            color: var(--accent-green);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card h2, .card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card h3 {
+            font-size: 1.25rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            background: #2D3748;
+            border: 1px solid #4A5568;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .helper-text {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+        
+        .slider-label {
+            font-weight: bold;
+        }
+        
+        .slider-label.blue {
+            color: #60A5FA;
+        }
+        
+        .slider-label.green {
+            color: var(--accent-green);
+        }
+        
+        .slider-range {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 0.25rem;
+        }
+        
+        button {
+            width: 100%;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-green));
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        input[type="range"]::-webkit-slider-track {
+            background: #2D3748;
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--primary-blue);
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            margin-top: -6px;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-track {
+            background: #2D3748;
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            background: var(--primary-blue);
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Goal presets */
+        .goal-preset {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: #2D3748;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        
+        .goal-preset:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .goal-preset-icon {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .goal-preset-title {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .goal-preset-subtitle {
+            font-size: 0.75rem;
+            color: #A0AEC0;
+        }
+        
+        /* Goal result card */
+        .goal-result-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .goal-result-main {
+            background: linear-gradient(to bottom right, rgba(37, 99, 235, 0.3), rgba(139, 92, 246, 0.3));
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        
+        .goal-result-main p:first-child {
+            font-size: 0.875rem;
+            color: #A0AEC0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .goal-result-main p:nth-child(2) {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #60A5FA;
+        }
+        
+        .goal-result-main p:last-child {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+        
+        .goal-result-secondary {
+            background: linear-gradient(to bottom right, rgba(16, 185, 129, 0.3), rgba(20, 184, 166, 0.3));
+            border: 1px solid rgba(0, 217, 163, 0.3);
+        }
+        
+        .goal-result-secondary p:nth-child(2) {
+            color: var(--accent-green);
+        }
+        
+        .goal-info-item {
+            text-align: center;
+        }
+        
+        .goal-info-item p:first-child {
+            font-size: 0.75rem;
+            color: #718096;
+        }
+        
+        .goal-info-item p:last-child {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        
+        .goal-info-item p.yellow {
+            color: #F59E0B;
+        }
+        
+        .goal-info-item p.purple {
+            color: #A78BFA;
+        }
+        
+        .goal-info-item p.pink {
+            color: #F472B6;
+        }
+        
+        .action-plan {
+            background: linear-gradient(to right, rgba(37, 99, 235, 0.2), rgba(16, 185, 129, 0.2));
+            border-radius: 0.5rem;
+            padding: 1rem;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+        
+        .action-plan h4 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+        }
+        
+        .action-plan ul {
+            list-style: none;
+            font-size: 0.875rem;
+            color: #CBD5E0;
+        }
+        
+        .action-plan li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .action-plan strong {
+            color: white;
+        }
+        
+        /* Table styles */
+        table {
+            width: 100%;
+            font-size: 0.875rem;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            border-bottom: 1px solid #4A5568;
+        }
+        
+        th {
+            text-align: left;
+            padding: 0.5rem;
+        }
+        
+        th:not(:first-child) {
+            text-align: right;
+        }
+        
+        tbody {
+            color: #CBD5E0;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #2D3748;
+        }
+        
+        td {
+            padding: 0.75rem 0.5rem;
+        }
+        
+        td:not(:first-child) {
+            text-align: right;
+        }
+        
+        .text-green {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        .text-red {
+            color: #EF4444;
+        }
+        
+        .text-gray {
+            color: #CBD5E0;
+        }
+        
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+        
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: rgba(0, 102, 255, 0.3);
+            border: 1px solid var(--primary-blue);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-left: 6px;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            width: 280px;
+            background-color: #1a1f3a;
+            color: #fff;
+            text-align: left;
+            border-radius: 8px;
+            padding: 12px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -140px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            transition: opacity 0.3s, visibility 0.3s;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1a1f3a transparent transparent transparent;
+        }
+        
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .tooltip-text strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .brand-footer {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .brand-footer p {
+            color: #718096;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .brand-footer .brand-name {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        .legal-disclaimer {
+            background: #11152c;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            border-top: 2px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .legal-disclaimer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            font-size: 11px;
+            color: #9CA3AF;
+            line-height: 1.8;
+        }
+        
+        .legal-disclaimer h4 {
+            color: #EF4444;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .legal-disclaimer p {
+            margin-bottom: 0.75rem;
+            text-align: justify;
+        }
+        
+        .legal-disclaimer strong {
+            color: #FCA5A5;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span class="gradient-text">Financial Freedom Calculator</span>
+            </h1>
+            <p>Discover the Power of SIP Step-Up Strategy</p>
+            
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <div class="mode-toggle-inner">
+                    <button onclick="switchMode('calculate')" id="btnCalculate" class="mode-btn active">
+                        Calculate Wealth
+                    </button>
+                    <button onclick="switchMode('goal')" id="btnGoal" class="mode-btn">
+                        Goal-Based Planning
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-3">
+            
+            <!-- Left Column: Input Controls -->
+            <div>
+                <!-- Calculate Wealth Mode -->
+                <div class="card" id="calculateMode">
+                    <h2 class="gradient-text">Investment Parameters</h2>
+                
+                <!-- Initial SIP Amount -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">
+                        Initial Monthly SIP Amount (₹)
+                        <span class="tooltip-container">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">
+                                <strong>💰 Starting Amount Guide:</strong><br>
+                                Start with what you're comfortable with:<br>
+                                • Beginner: ₹1,000 - ₹3,000<br>
+                                • Intermediate: ₹5,000 - ₹10,000<br>
+                                • Advanced: ₹15,000+<br>
+                                Even small amounts grow significantly with time!
+                            </span>
+                        </span>
+                    </label>
+                    <input type="number" id="sipAmount" value="5000" min="500" step="500" 
+                           class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                
+                <!-- Annual Return Rate -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">
+                        Expected Annual Return: <span id="returnDisplay" class="text-blue-400 font-bold">12%</span>
+                        <span class="tooltip-container">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">
+                                <strong>📊 Return Expectations:</strong><br>
+                                • 6-8%: Debt funds, safe investments<br>
+                                • 10-12%: Balanced/Hybrid funds<br>
+                                • 12-15%: Equity mutual funds (long-term)<br>
+                                • 15%+: Aggressive equity (higher risk)<br>
+                                Historical equity returns: ~12-15% over 15+ years.
+                            </span>
+                        </span>
+                    </label>
+                    <input type="range" id="returnRate" value="12" min="1" max="30" step="0.5" 
+                           class="w-full">
+                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                        <span>1%</span>
+                        <span>30%</span>
+                    </div>
+                </div>
+                
+                <!-- Investment Tenure -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">
+                        Investment Tenure: <span id="tenureDisplay" class="text-blue-400 font-bold">15 years</span>
+                        <span class="tooltip-container">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">
+                                <strong>⏰ Time in Market:</strong><br>
+                                • 5-7 years: Short to medium-term goals<br>
+                                • 10-15 years: Medium to long-term goals<br>
+                                • 15+ years: Retirement planning<br>
+                                • 20+ years: Wealth creation & legacy<br>
+                                Longer tenure = More compounding power!
+                            </span>
+                        </span>
+                    </label>
+                    <input type="range" id="tenure" value="15" min="1" max="40" step="1" 
+                           class="w-full">
+                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                        <span>1 year</span>
+                        <span>40 years</span>
+                    </div>
+                </div>
+                
+                <!-- Annual Step-Up % -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">
+                        Annual SIP Step-Up: <span id="stepupDisplay" class="text-green-400 font-bold">10%</span>
+                        <span class="tooltip-container">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">
+                                <strong>📈 Why Step-Up?</strong><br>
+                                As your income grows, increase investments:<br>
+                                • 5-10%: Match salary increments<br>
+                                • 10-15%: Accelerated wealth building<br>
+                                • 15%+: Aggressive growth strategy<br>
+                                A 10% step-up can nearly DOUBLE your wealth over 20 years!
+                            </span>
+                        </span>
+                    </label>
+                    <input type="range" id="stepup" value="10" min="0" max="30" step="1" 
+                           class="w-full">
+                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                        <span>0%</span>
+                        <span>30%</span>
+                    </div>
+                </div>
+                
+                <button onclick="calculate()" 
+                        class="w-full bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    Calculate Wealth
+                </button>
+                </div>
+                
+                <!-- Goal-Based Planning Mode -->
+                <div class="card hidden" id="goalMode">
+                    <h2 class="gradient-text">🎯 Goal-Based Planning</h2>
+                    
+                    <!-- Quick Goal Presets -->
+                    <div class="input-group">
+                        <label>Quick Goal Templates:</label>
+                        <div class="grid-2-quick">
+                            <div class="goal-preset" onclick="setGoalPreset(1000000, 2, '💍 Wedding')">
+                                <div class="goal-preset-icon">💍</div>
+                                <div class="goal-preset-title">Wedding</div>
+                                <div class="goal-preset-subtitle">₹10L in 2 years</div>
+                            </div>
+                            <div class="goal-preset" onclick="setGoalPreset(500000, 1, '✈️ International Trip')">
+                                <div class="goal-preset-icon">✈️</div>
+                                <div class="goal-preset-title">Travel</div>
+                                <div class="goal-preset-subtitle">₹5L in 1 year</div>
+                            </div>
+                            <div class="goal-preset" onclick="setGoalPreset(5000000, 10, '🏠 House Down Payment')">
+                                <div class="goal-preset-icon">🏠</div>
+                                <div class="goal-preset-title">House</div>
+                                <div class="goal-preset-subtitle">₹50L in 10 years</div>
+                            </div>
+                            <div class="goal-preset" onclick="setGoalPreset(10000000, 15, '🎓 Child Education')">
+                                <div class="goal-preset-icon">🎓</div>
+                                <div class="goal-preset-title">Education</div>
+                                <div class="goal-preset-subtitle">₹1Cr in 15 years</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Goal Amount -->
+                    <div class="input-group">
+                        <label>
+                            Target Wealth Goal (₹)
+                            <span class="tooltip-container">
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">
+                                    <strong>💡 Examples:</strong>
+                                    • Wedding: ₹10-15 Lakhs<br>
+                                    • Car: ₹8-12 Lakhs<br>
+                                    • International Trip: ₹3-5 Lakhs<br>
+                                    • House Down Payment: ₹30-50 Lakhs<br>
+                                    • Retirement Corpus: ₹2-5 Crores
+                                </span>
+                            </span>
+                        </label>
+                        <input type="number" id="goalAmount" value="20000000" min="100000" step="100000">
+                        <p class="helper-text">Enter your target amount (e.g., 2 Crores = 20000000)</p>
+                    </div>
+                    
+                    <!-- Time Period -->
+                    <div class="input-group">
+                        <label>
+                            Time to Achieve Goal: <span id="goalTenureDisplay" class="slider-label blue">10 years</span>
+                            <span class="tooltip-container">
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">
+                                    <strong>⏰ Timeline Guide:</strong>
+                                    • 1-2 years: Short-term goals (vacation, wedding)<br>
+                                    • 3-5 years: Medium-term (car, renovation)<br>
+                                    • 5-10 years: Long-term (house down payment)<br>
+                                    • 10+ years: Retirement, child's education
+                                </span>
+                            </span>
+                        </label>
+                        <input type="range" id="goalTenure" value="10" min="1" max="40" step="1">
+                        <div class="slider-range">
+                            <span>1 year</span>
+                            <span>40 years</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Expected Return -->
+                    <div class="input-group">
+                        <label>
+                            Expected Annual Return: <span id="goalReturnDisplay" class="slider-label blue">12%</span>
+                            <span class="tooltip-container">
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">
+                                    <strong>📊 Return Expectations:</strong>
+                                    • 6-8%: Debt funds, safe investments<br>
+                                    • 10-12%: Balanced/Hybrid funds<br>
+                                    • 12-15%: Equity mutual funds (long-term)<br>
+                                    • 15%+: Aggressive equity (higher risk)<br>
+                                    Past performance doesn't guarantee future returns.
+                                </span>
+                            </span>
+                        </label>
+                        <input type="range" id="goalReturnRate" value="12" min="1" max="30" step="0.5">
+                        <div class="slider-range">
+                            <span>1%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Step-Up % -->
+                    <div class="input-group">
+                        <label>
+                            Annual SIP Step-Up: <span id="goalStepupDisplay" class="slider-label green">10%</span>
+                            <span class="tooltip-container">
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">
+                                    <strong>📈 Step-Up Strategy:</strong>
+                                    Increase your SIP annually to match income growth:<br>
+                                    • 5-10%: Conservative (stable income)<br>
+                                    • 10-15%: Moderate (career growth phase)<br>
+                                    • 15%+: Aggressive (high income growth)<br>
+                                    Step-ups accelerate wealth creation significantly!
+                                </span>
+                            </span>
+                        </label>
+                        <input type="range" id="goalStepup" value="10" min="0" max="30" step="1">
+                        <div class="slider-range">
+                            <span>0%</span>
+                            <span>30%</span>
+                        </div>
+                        </div>
+                    
+                    <button onclick="calculateGoal()" class="btn-goal">
+                        Calculate Required SIP
+                    </button>
+                </div>
+                
+                <!-- Pro-Tip Sidebar -->
+                <div class="card pro-tip">
+                    <h3>
+                        <span style="font-size: 1.5rem; margin-right: 0.5rem;">💡</span> Pro-Tip
+                    </h3>
+                    <p>
+                        A <strong>10% annual step-up</strong> in your SIP can nearly <strong>double your wealth</strong> compared to a flat SIP over 20 years. 
+                        As your income grows, increase your investments proportionally to achieve financial freedom faster.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Middle & Right Column: Results -->
+            <div style="grid-column: span 2;">
+                
+                <!-- Goal Result Card (Hidden by default) -->
+                <div class="card hidden" id="goalResultCard">
+                    <h3 class="goal-result-header gradient-text">🎯 Your Path to ₹<span id="goalDisplayAmount"></span></h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Required SIP -->
+                    <div class="bg-gradient-to-br from-blue-900/30 to-purple-900/30 rounded-lg p-6 border border-blue-500/30">
+                        <p class="text-sm text-gray-400 mb-2">Required Monthly SIP</p>
+                        <p class="text-4xl font-bold text-blue-400" id="requiredSIP">₹0</p>
+                        <p class="text-xs text-gray-500 mt-2">Start with this amount</p>
+                    </div>
+                    
+                    <!-- Total Investment -->
+                    <div class="bg-gradient-to-br from-green-900/30 to-teal-900/30 rounded-lg p-6 border border-green-500/30">
+                        <p class="text-sm text-gray-400 mb-2">Total You'll Invest</p>
+                        <p class="text-4xl font-bold text-green-400" id="goalTotalInvested">₹0</p>
+                        <p class="text-xs text-gray-500 mt-2">Over <span id="goalYearsDisplay"></span> years</p>
+                    </div>
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="text-center">
+                        <p class="text-xs text-gray-500">Returns Generated</p>
+                        <p class="text-xl font-bold text-yellow-400" id="goalReturns">₹0</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-gray-500">Final Year SIP</p>
+                        <p class="text-xl font-bold text-purple-400" id="finalYearSIP">₹0</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-gray-500">Growth Multiple</p>
+                        <p class="text-xl font-bold text-pink-400"><span id="growthMultiple">0</span>x</p>
+                    </div>
+                </div>
+                
+                <!-- Action Steps -->
+                <div class="bg-gradient-to-r from-blue-900/20 to-green-900/20 rounded-lg p-4 border border-blue-500/20">
+                    <h4 class="font-bold mb-2 text-green-400">✓ Action Plan:</h4>
+                    <ul class="text-sm text-gray-300 space-y-1">
+                        <li>→ Start with <strong id="startAmount" class="text-white"></strong> monthly SIP</li>
+                        <li>→ Increase by <strong id="stepupPercent" class="text-white"></strong> every year</li>
+                        <li>→ Continue for <strong id="totalYears" class="text-white"></strong></li>
+                        <li>→ Expected to reach <strong id="finalGoal" class="text-white"></strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="comparisonCards">
+                <!-- Normal SIP Result -->
+                <div class="card p-6 result-card">
+                    <h3 class="text-xl font-bold mb-4 text-center">📊 Normal SIP (No Step-Up)</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Invested:</span>
+                            <span class="text-xl font-bold text-yellow-400" id="normalInvested">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Wealth:</span>
+                            <span class="text-2xl font-bold text-blue-400" id="normalWealth">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-700">
+                            <span class="text-gray-400">Wealth Gained:</span>
+                            <span class="text-xl font-bold text-green-400" id="normalGain">₹0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step-Up SIP Result -->
+                <div class="card p-6 result-card border-2 border-green-500">
+                    <h3 class="text-xl font-bold mb-4 text-center">🚀 Step-Up SIP</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Invested:</span>
+                            <span class="text-xl font-bold text-yellow-400" id="stepupInvested">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total Wealth:</span>
+                            <span class="text-2xl font-bold text-blue-400" id="stepupWealth">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-700">
+                            <span class="text-gray-400">Wealth Gained:</span>
+                            <span class="text-xl font-bold text-green-400" id="stepupGain">₹0</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center text-sm bg-green-900/30 rounded-lg py-2">
+                        <span class="text-green-400 font-bold" id="advantage">0% More Wealth!</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chart -->
+            <div class="card p-6" id="chartCard">
+                <h3 class="text-xl font-bold mb-4">Wealth Growth Comparison</h3>
+                <canvas id="growthChart"></canvas>
+            </div>
+            
+            <!-- Cost of Delay Section -->
+            <div class="card p-6" id="delayCard">
+                <h3 class="text-xl font-bold mb-4 text-red-400">⏰ Cost of Delay</h3>
+                <p class="text-sm text-gray-400 mb-4">See how much potential wealth you lose by delaying your investment start:</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="border-b border-gray-700">
+                            <tr>
+                                <th class="text-left py-2 px-2">Delay</th>
+                                <th class="text-right py-2 px-2">Final Wealth</th>
+                                <th class="text-right py-2 px-2">Wealth Lost</th>
+                                <th class="text-right py-2 px-2">% Loss</th>
+                            </tr>
+                        </thead>
+                        <tbody id="delayTable" class="text-gray-300">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Brand Footer -->
+    <div class="brand-footer">
+        <p>💰 Start your journey to financial freedom today. Time in the market beats timing the market.</p>
+        <p>© 2025 <span class="brand-name">Financial Freedom Calculator</span>. All rights reserved.</p>
+    </div>
+
+    <!-- Legal Disclaimer -->
+    <div class="legal-disclaimer">
+        <div class="legal-disclaimer-content">
+            <h4>⚠️ IMPORTANT LEGAL DISCLAIMER</h4>
+            
+            <p><strong>⚠️ Market Risk Warning:</strong> Mutual Fund investments are subject to market risks. Read all scheme-related documents carefully before investing. Past performance is not indicative of future results. The value of investments can go up or down, and you may receive back less than your original investment.</p>
+            
+            <p><strong>⚠️ No Investment Advice:</strong> This calculator is a financial utility designed for informational and educational purposes only. It does not constitute authorized investment advice, financial planning services, or recommendations to buy, sell, or hold any securities or financial instruments. We are not registered investment advisors, financial planners, or brokers.</p>
+            
+            <p><strong>⚠️ Illustration Only:</strong> All projections, calculations, and estimates provided by this tool are based on mathematical formulas and hypothetical scenarios. They do not guarantee or predict future performance, returns, or investment outcomes. Actual results may vary significantly based on market conditions, fund performance, fees, taxes, and other factors not accounted for in these calculations.</p>
+            
+            <p><strong>⚠️ No Liability:</strong> The creators, developers, and distributors of this calculator expressly disclaim all liability for any financial decisions, losses, damages, or consequences arising from the use of this tool. Users are solely responsible for their investment decisions and should consult with qualified financial professionals before making any investment commitments.</p>
+            
+            <p><strong>⚠️ Professional Consultation Required:</strong> Before making any investment decisions, please consult with a certified financial planner, registered investment advisor, or licensed financial professional who can assess your individual financial situation, risk tolerance, investment objectives, and provide personalized advice suited to your specific circumstances.</p>
+        </div>
+    </div>
+
+    <script>
+        // Global chart instance
+        let growthChart = null;
+        
+        // Current mode: 'calculate' or 'goal'
+        let currentMode = 'calculate';
+        
+        // Update display values as sliders move
+        document.getElementById('returnRate').addEventListener('input', (e) => {
+            document.getElementById('returnDisplay').textContent = e.target.value + '%';
+        });
+        
+        document.getElementById('tenure').addEventListener('input', (e) => {
+            document.getElementById('tenureDisplay').textContent = e.target.value + ' years';
+        });
+        
+        document.getElementById('stepup').addEventListener('input', (e) => {
+            document.getElementById('stepupDisplay').textContent = e.target.value + '%';
+        });
+        
+        // Goal mode sliders
+        document.getElementById('goalTenure').addEventListener('input', (e) => {
+            document.getElementById('goalTenureDisplay').textContent = e.target.value + ' years';
+        });
+        
+        document.getElementById('goalReturnRate').addEventListener('input', (e) => {
+            document.getElementById('goalReturnDisplay').textContent = e.target.value + '%';
+        });
+        
+        document.getElementById('goalStepup').addEventListener('input', (e) => {
+            document.getElementById('goalStepupDisplay').textContent = e.target.value + '%';
+        });
+        
+        /**
+         * Set goal preset values
+         */
+        function setGoalPreset(amount, years, goalName) {
+            document.getElementById('goalAmount').value = amount;
+            document.getElementById('goalTenure').value = years;
+            document.getElementById('goalTenureDisplay').textContent = years + (years === 1 ? ' year' : ' years');
+            
+            // Adjust return rate based on tenure
+            let suggestedReturn = 12;
+            if (years <= 2) {
+                suggestedReturn = 8; // Shorter tenure, safer investments
+            } else if (years <= 5) {
+                suggestedReturn = 10;
+            } else {
+                suggestedReturn = 12;
+            }
+            document.getElementById('goalReturnRate').value = suggestedReturn;
+            document.getElementById('goalReturnDisplay').textContent = suggestedReturn + '%';
+            
+            // Show feedback
+            const btn = event.currentTarget;
+            const originalBg = btn.style.backgroundColor;
+            btn.style.backgroundColor = 'rgba(0, 102, 255, 0.3)';
+            btn.style.borderColor = '#0066FF';
+            setTimeout(() => {
+                btn.style.backgroundColor = '';
+                btn.style.borderColor = '';
+            }, 300);
+            
+            // Auto-calculate
+            setTimeout(() => calculateGoal(), 100);
+        }
+        
+        /**
+         * Calculate required SIP for a given goal
+         * Uses binary search to find the optimal starting SIP amount
+         */
+        function calculateGoal() {
+            const goalAmount = parseFloat(document.getElementById('goalAmount').value);
+            const years = parseInt(document.getElementById('goalTenure').value);
+            const returnRate = parseFloat(document.getElementById('goalReturnRate').value);
+            const stepup = parseFloat(document.getElementById('goalStepup').value);
+            
+            if (isNaN(goalAmount) || goalAmount <= 0) {
+                alert('Please enter a valid goal amount');
+                return;
+            }
+            
+            // Binary search to find required SIP
+            let low = 100;
+            let high = goalAmount / 12; // Maximum possible monthly investment
+            let requiredSIP = 0;
+            let iterations = 0;
+            const maxIterations = 50;
+            const tolerance = 1000; // ₹1000 tolerance
+            
+            while (low <= high && iterations < maxIterations) {
+                const mid = Math.floor((low + high) / 2);
+                const result = calculateSIP(mid, returnRate, years, stepup);
+                
+                if (Math.abs(result.totalWealth - goalAmount) <= tolerance) {
+                    requiredSIP = mid;
+                    break;
+                } else if (result.totalWealth < goalAmount) {
+                    low = mid + 1;
+                    requiredSIP = mid + 1; // Keep the higher value
+                } else {
+                    high = mid - 1;
+                }
+                
+                iterations++;
+            }
+            
+            // Calculate final values with the required SIP
+            const finalResult = calculateSIP(requiredSIP, returnRate, years, stepup);
+            
+            // Calculate final year SIP (after all step-ups)
+            const finalYearSIP = requiredSIP * Math.pow(1 + stepup / 100, years - 1);
+            
+            // Update display
+            document.getElementById('requiredSIP').textContent = formatCurrency(requiredSIP);
+            document.getElementById('goalDisplayAmount').textContent = formatCurrency(goalAmount);
+            document.getElementById('goalTotalInvested').textContent = formatCurrency(finalResult.totalInvested);
+            document.getElementById('goalYearsDisplay').textContent = years;
+            document.getElementById('goalReturns').textContent = formatCurrency(finalResult.wealthGained);
+            document.getElementById('finalYearSIP').textContent = formatCurrency(Math.round(finalYearSIP));
+            document.getElementById('growthMultiple').textContent = (finalResult.totalWealth / finalResult.totalInvested).toFixed(2);
+            
+            // Action plan
+            document.getElementById('startAmount').textContent = formatCurrency(requiredSIP);
+            document.getElementById('stepupPercent').textContent = stepup + '%';
+            document.getElementById('totalYears').textContent = years + ' years';
+            document.getElementById('finalGoal').textContent = formatCurrency(goalAmount);
+        }
+        
+        /**
+         * Switch between Calculate and Goal modes
+         */
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            const calculateMode = document.getElementById('calculateMode');
+            const goalMode = document.getElementById('goalMode');
+            const btnCalculate = document.getElementById('btnCalculate');
+            const btnGoal = document.getElementById('btnGoal');
+            const comparisonCards = document.getElementById('comparisonCards');
+            const chartCard = document.getElementById('chartCard');
+            const delayCard = document.getElementById('delayCard');
+            const goalResultCard = document.getElementById('goalResultCard');
+            
+            if (mode === 'calculate') {
+                // Show calculate mode
+                calculateMode.classList.remove('hidden');
+                goalMode.classList.add('hidden');
+                btnCalculate.classList.add('active');
+                btnGoal.classList.remove('active');
+                
+                // Show comparison cards and hide goal result
+                comparisonCards.classList.remove('hidden');
+                chartCard.classList.remove('hidden');
+                delayCard.classList.remove('hidden');
+                goalResultCard.classList.add('hidden');
+                
+                calculate();
+            } else {
+                // Show goal mode
+                calculateMode.classList.add('hidden');
+                goalMode.classList.remove('hidden');
+                btnGoal.classList.add('active');
+                btnCalculate.classList.remove('active');
+                
+                // Hide comparison cards and show goal result
+                comparisonCards.classList.add('hidden');
+                chartCard.classList.add('hidden');
+                delayCard.classList.add('hidden');
+                goalResultCard.classList.remove('hidden');
+                
+                calculateGoal();
+            }
+        }
+        
+        /**
+         * Core SIP Calculation Function
+         * Calculates compound interest with monthly contributions
+         * Handles step-up increment every 12 months
+         */
+        function calculateSIP(initialSIP, annualReturn, years, stepUpPercent) {
+            const monthlyReturn = annualReturn / 12 / 100;
+            const totalMonths = years * 12;
+            
+            let totalInvested = 0;
+            let totalWealth = 0;
+            let currentSIP = initialSIP;
+            
+            // Arrays to store yearly data for charting
+            const yearlyData = [];
+            
+            for (let month = 1; month <= totalMonths; month++) {
+                // Invest the current SIP amount
+                totalInvested += currentSIP;
+                
+                // Add returns on existing wealth
+                totalWealth = (totalWealth + currentSIP) * (1 + monthlyReturn);
+                
+                // Every 12 months, increase SIP by step-up percentage
+                if (month % 12 === 0 && stepUpPercent > 0) {
+                    // Store yearly snapshot for chart
+                    yearlyData.push({
+                        year: month / 12,
+                        wealth: Math.round(totalWealth),
+                        invested: Math.round(totalInvested)
+                    });
+                    
+                    currentSIP = currentSIP * (1 + stepUpPercent / 100);
+                }
+            }
+            
+            return {
+                totalInvested: Math.round(totalInvested),
+                totalWealth: Math.round(totalWealth),
+                wealthGained: Math.round(totalWealth - totalInvested),
+                yearlyData: yearlyData
+            };
+        }
+        
+        /**
+         * Format numbers to Indian currency format
+         */
+        function formatCurrency(num) {
+            if (num >= 10000000) {
+                return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+            } else if (num >= 100000) {
+                return '₹' + (num / 100000).toFixed(2) + ' L';
+            } else {
+                return '₹' + num.toLocaleString('en-IN');
+            }
+        }
+        
+        /**
+         * Main calculation function - triggered by button click
+         */
+        function calculate() {
+            // Get input values
+            const sipAmount = parseFloat(document.getElementById('sipAmount').value);
+            const returnRate = parseFloat(document.getElementById('returnRate').value);
+            const tenure = parseInt(document.getElementById('tenure').value);
+            const stepup = parseFloat(document.getElementById('stepup').value);
+            
+            // Validate inputs
+            if (isNaN(sipAmount) || sipAmount <= 0) {
+                alert('Please enter a valid SIP amount');
+                return;
+            }
+            
+            // Calculate Normal SIP (0% step-up)
+            const normalResult = calculateSIP(sipAmount, returnRate, tenure, 0);
+            
+            // Calculate Step-Up SIP
+            const stepupResult = calculateSIP(sipAmount, returnRate, tenure, stepup);
+            
+            // Update Normal SIP display
+            document.getElementById('normalInvested').textContent = formatCurrency(normalResult.totalInvested);
+            document.getElementById('normalWealth').textContent = formatCurrency(normalResult.totalWealth);
+            document.getElementById('normalGain').textContent = formatCurrency(normalResult.wealthGained);
+            
+            // Update Step-Up SIP display
+            document.getElementById('stepupInvested').textContent = formatCurrency(stepupResult.totalInvested);
+            document.getElementById('stepupWealth').textContent = formatCurrency(stepupResult.totalWealth);
+            document.getElementById('stepupGain').textContent = formatCurrency(stepupResult.wealthGained);
+            
+            // Calculate advantage percentage
+            const advantagePercent = ((stepupResult.totalWealth - normalResult.totalWealth) / normalResult.totalWealth * 100).toFixed(1);
+            document.getElementById('advantage').textContent = advantagePercent + '% More Wealth!';
+            
+            // Update Chart
+            updateChart(normalResult.yearlyData, stepupResult.yearlyData);
+            
+            // Calculate Cost of Delay
+            calculateCostOfDelay(sipAmount, returnRate, tenure, stepup, stepupResult.totalWealth);
+        }
+        
+        /**
+         * Update the growth comparison chart
+         */
+        function updateChart(normalData, stepupData) {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (growthChart) {
+                growthChart.destroy();
+            }
+            
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: normalData.map(d => 'Year ' + d.year),
+                    datasets: [
+                        {
+                            label: 'Normal SIP',
+                            data: normalData.map(d => d.wealth),
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Step-Up SIP',
+                            data: stepupData.map(d => d.wealth),
+                            borderColor: '#00D9A3',
+                            backgroundColor: 'rgba(0, 217, 163, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#FFFFFF',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ₹' + context.parsed.y.toLocaleString('en-IN');
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                color: '#A0AEC0',
+                                callback: function(value) {
+                                    if (value >= 10000000) {
+                                        return '₹' + (value / 10000000).toFixed(1) + 'Cr';
+                                    } else if (value >= 100000) {
+                                        return '₹' + (value / 100000).toFixed(1) + 'L';
+                                    }
+                                    return '₹' + value.toLocaleString('en-IN');
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#A0AEC0'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        /**
+         * Calculate and display the cost of delaying investment
+         */
+        function calculateCostOfDelay(sipAmount, returnRate, tenure, stepup, originalWealth) {
+            const delays = [0, 1, 3, 5];
+            const tableBody = document.getElementById('delayTable');
+            tableBody.innerHTML = '';
+            
+            delays.forEach(delay => {
+                const adjustedTenure = tenure - delay;
+                if (adjustedTenure <= 0) {
+                    return;
+                }
+                
+                const result = calculateSIP(sipAmount, returnRate, adjustedTenure, stepup);
+                const wealthLost = originalWealth - result.totalWealth;
+                const percentLoss = ((wealthLost / originalWealth) * 100).toFixed(1);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="${delay === 0 ? 'text-green' : 'text-gray'}">${delay === 0 ? 'Start Today' : delay + ' year(s)'}</td>
+                    <td>${formatCurrency(result.totalWealth)}</td>
+                    <td class="text-red">${delay === 0 ? '-' : formatCurrency(wealthLost)}</td>
+                    <td class="text-red" style="font-weight: bold;">${delay === 0 ? '-' : percentLoss + '%'}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Initial calculation on page load
+        calculate();
+    </script>
+</body>
+</html>
